@@ -46,9 +46,10 @@ The owner shared a redesign brief ("FlagPilot AI Website Upgrade" master prompt)
 ## Demo video
 
 - **Script:** `docs/DEMO_SCRIPT.md`, 8 shots matching `docs/TESTING_DEMO_SUBMISSION.md`, checked against the app's real labels and flow.
-- **Format (owner's choice):** a 20-second teaser plus a 2:28 walkthrough, about 2:48 in total (form limit: under 3:00).
+- **Format (owner's choice):** a 22-second teaser plus a 2:28 walkthrough, about 2:50 in total (form limit: under 3:00).
 - **Teaser:** built by Claude following the `brag-slim` instructions from `latent-spaces/brag` (MIT). The single `SKILL.md` was read in full first and treated as third-party instructions; nothing was installed. It uses tools already on the machine (ffmpeg 9.0.1, Playwright's Chromium). Output goes to the scratchpad, not the repo. Any result shown in it is labelled as simulated traffic, or results are left out.
-- *[PENDING: teaser render, owner's recording and its time, join, length check, upload link, README disclosure line for the recording visit.]*
+- **Teaser (done):** 22.0 s, 1920×1080, 30 fps, 660 frames, synthesized music (120 BPM, peak −3.1 dB, no voice). Six scenes: the question typed into the real copilot box; "Plan an experiment. Flagsmith runs it." for product teams; the plan approved; Flagsmith assigning each copy to a visitor (placeholder IDs `fp_xxxx`); Flagsmith's final numbers beside a "Simulated traffic — not evidence about real users" badge; the URL. Built from the project's own compiled CSS and font, without loading the live site or running the app; nothing installed. A Sonnet critic found 2 important issues (URL on screen too briefly, no audience named), fixed and re-checked. Files stay in the session scratchpad.
+- *[PENDING: owner's recording and its time, join, length check, upload link, README disclosure line for the recording visit.]*
 
 ## Remaining owner actions
 
@@ -70,4 +71,5 @@ The owner shared a redesign brief ("FlagPilot AI Website Upgrade" master prompt)
 |---|---|---|
 | Dark pass implementer and fix round | `feature-implementer` | claude-sonnet-5-5 (set in workflow) |
 | Dark pass design and accessibility reviews | workflow subagent | claude-sonnet-5-5 (set in workflow) |
+| Teaser builder, critic, fix and re-check | workflow subagent | claude-sonnet-5-5 (set in workflow) |
 | Coordination, brief review, script, report | main session | claude-opus-5-5 |

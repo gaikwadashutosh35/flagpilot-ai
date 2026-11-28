@@ -1,6 +1,6 @@
-# Demo video script — FlagPilot (target 2:48, hard limit under 3:00)
+# Demo video script — FlagPilot (target 2:50, hard limit under 3:00)
 
-The video is two parts joined together: a 20-second teaser (made by Claude with the `brag-slim` approach from the live site) and this 2:28 screen-recorded walkthrough. Record after the final deploy. Upload to YouTube (unlisted) or Loom, then paste the link into `docs/SUBMISSION.md` → "Demo video".
+The video is two parts joined together: a 22-second teaser (made by Claude with the `brag-slim` approach from the live site) and this 2:28 screen-recorded walkthrough. Record after the final deploy. Upload to YouTube (unlisted) or Loom, then paste the link into `docs/SUBMISSION.md` → "Demo video".
 
 ## Before you record (5 minutes)
 
