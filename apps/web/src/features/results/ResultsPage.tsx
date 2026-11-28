@@ -41,7 +41,7 @@ function ResultsTable({ view }: { view: ResultsView }) {
                   {k}
                 </th>
                 {cells.map((c, j) => (
-                  <td key={j} className="pr-3 py-1">
+                  <td key={j} className="pr-3 py-1 tabular-nums">
                     {c}
                   </td>
                 ))}
@@ -67,7 +67,7 @@ export function ResultsPage({ data = snapshotJson }: { data?: unknown }) {
   const read = snap?.results == null ? 'pending' : readResults(snap.results)
 
   return (
-    <main data-testid="results-page" className="mx-auto flex max-w-2xl flex-col gap-4 p-4">
+    <main data-testid="results-page" className="mx-auto flex max-w-4xl flex-col gap-4 p-4">
       <h1 className="text-2xl font-semibold">Results</h1>
       <p className="text-sm text-muted-foreground">
         {snap?.capturedAt ? `From Flagsmith, as of ${when(snap.capturedAt)}` : 'From Flagsmith'}
