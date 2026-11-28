@@ -1,0 +1,73 @@
+# Phase 4 Report — FlagPilot (draft, 2026-11-28)
+
+**Status: in progress.** Submission closes 2026-11-29 20:00 IST; our target is to submit by 14:00 IST. *[PENDING]* marks what is still running or not done yet.
+
+Phase 3 ended with the final results committed and live (`839f661`), the exposure-flush fix (`29dba33`) and its docs (`d04578a`, `9a060b5`). See `docs/PHASE_3_REPORT.md`.
+
+## Checklist (from `docs/END_TO_END_PLAN.md`, Phase 4)
+
+| Item | State |
+|---|---|
+| Deploy frontend | Done. Live at https://flagpilot-ai.netlify.app (Netlify builds `master`). |
+| Finalize README and architecture | Done in Phase 3 (Setup, Flagsmith section, amendments, "As built" notes). |
+| Dark-first visual pass | Done. Live since 16:31 UTC (`2357294`). |
+| Remove secrets and dev-only data | *[PENDING]* final sweep not run yet. |
+| Clean-browser test, public repo and deploy check | *[PENDING]* |
+| Genuine screenshots (Flagsmith dashboard) | *[PENDING]* needs the owner's Flagsmith login. |
+| 2–3 minute demo video | Script drafted (below). *[PENDING]* teaser build, owner's recording, join. |
+| Submission form | Answers drafted in `docs/SUBMISSION.md`. *[PENDING]* video URL, screenshots, owner submits. |
+
+## Redesign brief review (2026-11-28)
+
+The owner shared a redesign brief ("FlagPilot AI Website Upgrade" master prompt). Checked against `CLAUDE.md` and the running experiment, it conflicted on:
+- **The experiment:** it named a different flag (`flagpilot_primary_cta_copy`), different copy and the CTA click as the primary metric. Adopting it would have meant a new flag, metric and experiment (each needing approval), new traffic, and dropping the pre-registered hypothesis after seeing results.
+- **The name:** it kept "FlagPilot AI"; the owner had asked for "FlagPilot".
+- **A design spec** (`docs/02_UI_UX_DESIGN_SPEC.md`) that does not exist, and a new animation dependency.
+
+**Owner's decisions:** keep the experiment, keep "FlagPilot", do a dark-first visual pass only, no spec.
+
+## Dark-first visual pass
+
+**Scope:** theme tokens only. Dark by default with a blue-leaning ink canvas and a restrained indigo accent used only on primary actions and focus rings; reduced-motion rule; tabular figures in the results table; page title "FlagPilot". No new dependencies, no layout or copy change, and no change to the CTA's text, flag, events or identity.
+
+**Process:** workflow — before screenshots (local server, empty Flagsmith key), a failing contrast test first (`theme.test.ts`: dark class, title, WCAG 4.5:1 text pairs and 3:1 focus ring), implementation, full gate, after screenshots, then a design review and an accessibility review (Sonnet), with a fix round if needed.
+
+**Result (uncommitted):**
+- **Files:** `apps/web/index.html` (dark class, `color-scheme` meta, title "FlagPilot"), `apps/web/src/index.css` (new `.dark` tokens and the reduced-motion rule), `ResultsPage.tsx` (`tabular-nums` on table cells), new `apps/web/src/theme.test.ts`.
+- **Test first:** the new test failed on the html and title assertions before the change. The old neutral dark tokens already passed contrast. No lightness nudges were needed.
+- **Gate:** vitest 273 tests in 21 files, lint exit 0 (same 5 warnings), build passes, e2e 3 passed.
+- **Screenshots:** 10 before and 10 after (5 screens at 1280 and 375 px), kept in the session scratchpad, not the repo.
+- **Reviews (Sonnet):** design approved, accessibility approved, 0 critical or important. The accessibility reviewer re-derived the contrast math independently: ring on background 6.95:1, destructive text 6.61:1, focus outline at 50% 3.98:1. Parked minors: the unchecked checkbox border is faint (3.24:1, passes 3:1); the test does not cover destructive text (passes today); the results table's last column scrolls inside its region at desktop width (as before).
+- **Widened results page** (owner's OK): `max-w-2xl` → `max-w-4xl` on `/results`, so all seven columns fit at desktop width; gate re-run: vitest 273/273, lint exit 0, build, e2e 3/3.
+- **Commit and deploy:** `2357294`, live at 2026-11-28 16:31 UTC; the live bundle matched the local build. Live check at 1280 px: `<html class="dark">`, title "FlagPilot", the table shows all seven columns without scrolling, verdict "Leading: benefit_copy", 0 console errors. Disclosed in a README amendment.
+
+**Effect on the experiment:** the restyle reaches both versions equally and lands after the final results; it will be disclosed in the README when deployed.
+
+## Demo video
+
+- **Script:** `docs/DEMO_SCRIPT.md`, 8 shots matching `docs/TESTING_DEMO_SUBMISSION.md`, checked against the app's real labels and flow.
+- **Format (owner's choice):** a 20-second teaser plus a 2:28 walkthrough, about 2:48 in total (form limit: under 3:00).
+- **Teaser:** built by Claude following the `brag-slim` instructions from `latent-spaces/brag` (MIT). The single `SKILL.md` was read in full first and treated as third-party instructions; nothing was installed. It uses tools already on the machine (ffmpeg 9.0.1, Playwright's Chromium). Output goes to the scratchpad, not the repo. Any result shown in it is labelled as simulated traffic, or results are left out.
+- *[PENDING: teaser render, owner's recording and its time, join, length check, upload link, README disclosure line for the recording visit.]*
+
+## Remaining owner actions
+
+1. Record the walkthrough after the dark pass is live; send the file and the recording time.
+2. Log in to Flagsmith for the screenshots (experiment 394: results scorecard, exposures chart, configuration/rollout).
+3. Paste the answers from `docs/SUBMISSION.md`, add the video link and screenshots, and submit.
+4. Delete the untracked root `MODEL_ROUTING.md` and `SKILL.md`.
+5. Optional: delete the `phase-3` branch on GitHub.
+
+## Risks
+
+1. **Time:** the video depends on the owner's recording; keep the 14:00 IST target.
+2. **Late changes:** the dark pass changes every page's look after the final results. It is disclosed, applies to both versions equally, and is gated by tests, e2e and two reviews.
+3. **Recording on the live site** adds one visit and one conversion to Flagsmith's live counts after the committed final snapshot; it will be disclosed.
+
+## Agents and models (so far)
+
+| Role | Agent | Model |
+|---|---|---|
+| Dark pass implementer and fix round | `feature-implementer` | claude-sonnet-5-5 (set in workflow) |
+| Dark pass design and accessibility reviews | workflow subagent | claude-sonnet-5-5 (set in workflow) |
+| Coordination, brief review, script, report | main session | claude-opus-5-5 |
