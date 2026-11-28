@@ -71,6 +71,10 @@ Written after we had seen the first results (09:36 UTC: Inconclusive).
 - **Fix.** The app now calls the SDK's `flushEvents()` right after the exposure is recorded and right after the click ([`29dba33`](https://github.com/gaikwadashutosh35/flagpilot-ai/commit/29dba33)). Exposure conditions, event names, identity and the conversion rule are unchanged.
 - **Effect on the results above: none.** Before the fix, real traffic was 1 visitor, who converted and was counted. Simulated visitors waited for Flagsmith to accept each event, so none were lost this way. The fix went live at 2026-11-28 13:37 UTC; only visits after that are measured with it. Our own check right after (a fresh browser, no click) sent the exposure 2.5 s after the page started loading, and Flagsmith accepted it. That check adds 1 non-converting `benefit_copy` visitor to Flagsmith's live counts after the final results above.
 
+### Amendment (2026-11-28, visual restyle)
+
+- At 2026-11-28 16:31 UTC the site switched to a dark theme with an indigo accent, and the results page got wider ([`2357294`](https://github.com/gaikwadashutosh35/flagpilot-ai/commit/2357294)). The button's copy, the flag, the events and the identity are unchanged, the restyle reaches both versions equally, and it came after the final results above.
+
 ## How FlagPilot uses Flagsmith
 
 Flagsmith decides which copy each visitor sees, records who saw it and who converted, and computes the result. FlagPilot never assigns variants itself and never computes its own winner.
