@@ -52,6 +52,7 @@ function ResultsTable({ view }: { view: ResultsView }) {
       </div>
       <p className="font-medium">Verdict: {verdict(view)}</p>
       <p className="text-sm text-muted-foreground">Verdict per Flagsmith&apos;s documented thresholds</p>
+      <p className="text-sm">Most traffic in this experiment is simulated (disclosed in the README). It is not evidence about real users.</p>
       <p className="text-sm">{srm === null ? 'SRM check not available from Flagsmith' : `SRM p-value: ${srm < 0.001 ? '<0.001' : srm.toFixed(3)}`}</p>
       {srm !== null && srm < 0.001 && <p className="text-sm">Warning: sample ratio mismatch (SRM p-value below 0.001)</p>}
       <p className="text-sm text-muted-foreground">{view.isFinal ? 'Results final' : 'Results not final yet'}</p>

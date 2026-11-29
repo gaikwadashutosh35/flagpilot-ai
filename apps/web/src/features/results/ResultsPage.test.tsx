@@ -78,6 +78,9 @@ describe('ResultsPage', () => {
     }
     expect(screen.getByText(/^Verdict: (Collecting data|Inconclusive|Leading: (control|benefit_copy))$/)).toBeInTheDocument()
     expect(screen.getByText("Verdict per Flagsmith's documented thresholds")).toBeInTheDocument()
+    expect(
+      screen.getByText('Most traffic in this experiment is simulated (disclosed in the README). It is not evidence about real users.'),
+    ).toBeInTheDocument()
     expect(screen.getByText('SRM check not available from Flagsmith')).toBeInTheDocument()
     expect(screen.getByText('Results not final yet')).toBeInTheDocument()
     expect(screen.getByText(/^Flagsmith computed these results at \S+/)).toBeInTheDocument()
