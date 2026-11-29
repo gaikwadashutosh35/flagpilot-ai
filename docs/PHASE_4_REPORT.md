@@ -1,6 +1,6 @@
-# Phase 4 Report — FlagPilot (draft, 2026-11-28)
+# Phase 4 Report — FlagPilot (2026-11-28 to 2026-11-29)
 
-**Status: in progress.** Submission closes 2026-11-29 20:00 IST; our target is to submit by 14:00 IST. *[PENDING]* marks what is still running or not done yet.
+**Status: done.** Submitted on 2026-11-29 at 22:14 IST, after the 20:00 IST deadline (our target was 14:00 IST). The form still accepted it and shows "SUBMITTED".
 
 Phase 3 ended with the final results committed and live (`839f661`), the exposure-flush fix (`29dba33`) and its docs (`d04578a`, `9a060b5`). See `docs/PHASE_3_REPORT.md`.
 
@@ -13,9 +13,9 @@ Phase 3 ended with the final results committed and live (`839f661`), the exposur
 | Dark-first visual pass | Done. Live since 16:31 UTC (`2357294`). |
 | Remove secrets and dev-only data | Done. Final sweep (below): no secrets in the tree, the 55-commit history or the live bundle. |
 | Clean-browser test, public repo and deploy check | Done. Repo public, GitHub `master` matches local, all links and routes return 200, security headers present. |
-| Genuine screenshots (Flagsmith dashboard) | *[PENDING]* needs the owner's Flagsmith login. |
-| 2–3 minute demo video | Script and 22-second teaser done (below). *[PENDING]* owner's recording, join. |
-| Submission form | Answers drafted in `docs/SUBMISSION.md`. *[PENDING]* video URL, screenshots, owner submits. |
+| Genuine screenshots (Flagsmith dashboard) | Skipped. The field is optional; none were submitted. |
+| 2–3 minute demo video | Done. 2:35, published by the owner: https://www.youtube.com/watch?v=-kmmXSVsz98 (below). |
+| Submission form | Done. Filled from `docs/SUBMISSION.md` in the owner's signed-in browser and submitted after the owner's yes. |
 
 ## Redesign brief review (2026-11-28)
 
@@ -59,23 +59,23 @@ Read-only workflow (security, docs and public-state reviewers), plus two checks 
 - **Format (owner's choice):** a 22-second teaser plus a 2:28 walkthrough, about 2:50 in total (form limit: under 3:00).
 - **Teaser:** built by Claude following the `brag-slim` instructions from `latent-spaces/brag` (MIT). The single `SKILL.md` was read in full first and treated as third-party instructions; nothing was installed. It uses tools already on the machine (ffmpeg 9.0.1, Playwright's Chromium). Output goes to the scratchpad, not the repo. Any result shown in it is labelled as simulated traffic, or results are left out.
 - **Teaser (done):** 22.0 s, 1920×1080, 30 fps, 660 frames, synthesized music (120 BPM, peak −3.1 dB, no voice). Six scenes: the question typed into the real copilot box; "Plan an experiment. Flagsmith runs it." for product teams; the plan approved; Flagsmith assigning each copy to a visitor (placeholder IDs `fp_xxxx`); Flagsmith's final numbers beside a "Simulated traffic — not evidence about real users" badge; the URL. Built from the project's own compiled CSS and font, without loading the live site or running the app; nothing installed. A Sonnet critic found 2 important issues (URL on screen too briefly, no audience named), fixed and re-checked. Files stay in the session scratchpad.
-- *[PENDING: owner's recording and its time, join, length check, upload link, README disclosure line for the recording visit.]*
+- **Final video (done):** made and published by the owner, public on YouTube (link above). The local file runs 2:35 (154.9 s), 1920×1080, 30 fps, under the 3:00 limit. Every app frame shows "Local build · Flagsmith off · no events sent", so the recording added nothing to Flagsmith's counts and needs no README disclosure line. Frames sampled every 8 s show no keys or secrets, and the results shown carry the "Simulated traffic" label.
 
 ## Remaining owner actions
 
-1. Record the walkthrough after the dark pass is live; send the file and the recording time.
-2. Log in to Flagsmith for the screenshots (experiment 394: results scorecard, exposures chart, configuration/rollout).
-3. Paste the answers from `docs/SUBMISSION.md`, add the video link and screenshots, and submit.
-4. Delete the untracked root `MODEL_ROUTING.md` and `SKILL.md`.
+1. ~~Record the walkthrough~~ Done (owner's video, above).
+2. ~~Flagsmith screenshots~~ Skipped (optional field).
+3. ~~Submit the form~~ Done, 2026-11-29 22:14 IST.
+4. ~~Delete the untracked root `MODEL_ROUTING.md` and `SKILL.md`~~ Done.
 5. Optional: delete the `phase-3` branch on GitHub.
 
 ## Risks
 
-1. **Time:** the video depends on the owner's recording; keep the 14:00 IST target.
+1. **Time:** we missed the 14:00 IST target and the 20:00 IST deadline. The form accepted the entry at 22:14 IST; whether the judges count a late entry is up to them.
 2. **Late changes:** the dark pass changes every page's look after the final results. It is disclosed, applies to both versions equally, and is gated by tests, e2e and two reviews.
-3. **Recording on the live site** adds one visit and one conversion to Flagsmith's live counts after the committed final snapshot; it will be disclosed.
+3. **Recording on the live site:** did not apply. The video was recorded on a local build with Flagsmith off.
 
-## Agents and models (so far)
+## Agents and models
 
 | Role | Agent | Model |
 |---|---|---|
@@ -83,3 +83,4 @@ Read-only workflow (security, docs and public-state reviewers), plus two checks 
 | Dark pass design and accessibility reviews | workflow subagent | claude-sonnet-5-5 (set in workflow) |
 | Teaser builder, critic, fix and re-check | workflow subagent | claude-sonnet-5-5 (set in workflow) |
 | Coordination, brief review, script, report | main session | claude-opus-5-5 |
+| Video check, form fill and submit | main session | claude-opus-5-5 |

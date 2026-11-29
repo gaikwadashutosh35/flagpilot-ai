@@ -237,7 +237,7 @@ This repo was built with Claude Code. Agent rules are in `CLAUDE.md`, and the or
 - `docs/PHASE_3_REPORT.md` — Phase 3 report
 - `docs/PHASE_4_REPORT.md` — Phase 4 report (deploy, visual pass, final sweep, video)
 - `docs/DEMO_SCRIPT.md` — demo video script
-- `docs/SUBMISSION.md` — draft answers for the hackathon submission form
+- `docs/SUBMISSION.md` — answers as submitted to the hackathon form
 - `apps/web/README.md` — web app routes, scripts and code layout
 
 ## Official links
