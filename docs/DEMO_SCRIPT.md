@@ -1,6 +1,6 @@
 # Demo video script — FlagPilot (target 2:50, hard limit under 3:00)
 
-The video is two parts joined together: a 22-second teaser (made by Claude with the `brag-slim` approach from the live site) and this 2:28 screen-recorded walkthrough. Record after the final deploy. Upload to YouTube (unlisted) or Loom, then paste the link into `docs/SUBMISSION.md` → "Demo video".
+The video is two parts joined together: a 22-second teaser (made by Claude with the `brag-slim` approach, from the project's own CSS and font, without loading the live site) and this 2:28 screen-recorded walkthrough. Record after the final deploy. Upload to YouTube (unlisted) or Loom, then paste the link into `docs/SUBMISSION.md` → "Demo video".
 
 ## Before you record (5 minutes)
 
@@ -12,7 +12,7 @@ The video is two parts joined together: a 22-second teaser (made by Claude with 
 
 ## Shot list and voiceover
 
-About 330 words of voiceover for the walkthrough (the teaser has music, no voice). Read at a calm pace; cut the lines marked *(optional)* if you run long.
+About 345 words of voiceover for the walkthrough (the teaser has music, no voice). Read at a calm pace; cut the lines marked *(optional)* if you run long.
 
 ### 1. Bridge from the teaser — 0:00–0:08
 
@@ -52,9 +52,9 @@ About 330 words of voiceover for the walkthrough (the teaser has music, no voice
 
 ### 7. The result, honestly — 1:50–2:20
 
-**Show:** back to the app, `/results`: the table and "Verdict: Leading: benefit_copy", "Results not final yet", "SRM check not available from Flagsmith".
+**Show:** back to the app, `/results`: the table and "Verdict: Leading: benefit_copy", "Most traffic in this experiment is simulated", "Results not final yet", "SRM check not available from Flagsmith".
 
-> FlagPilot shows Flagsmith's own numbers, never its own. Benefit copy: 38.8 percent against 24.8. Lift plus 57 percent, interval plus 12 to plus 102, chance to win 99.3. By our pre-registered rule, benefit copy is leading. *(optional)* Along the way we found a bug in our own script that dropped events; we fixed it, verified the counts matched exactly, and disclosed it in the README.
+> FlagPilot shows Flagsmith's own numbers, never its own. Benefit copy: 38.8 percent against 24.8. Lift plus 56.8 percent, interval plus 12 to plus 102, chance to win 99.3. By our pre-registered rule, benefit copy is leading. *(optional)* Along the way we found a bug in our own script that dropped events; we fixed it, verified the counts matched exactly, and disclosed it in the README.
 >
 > So the pipeline detected a planted lift. It is not a claim about what real users prefer.
 

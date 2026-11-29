@@ -134,9 +134,9 @@ Track 01 allows simulated traffic. Real traffic had reached 1 visitor (our own l
   - **Dry run against live Flagsmith (2026-11-22):** printed `no experiment`, exit 0, and the snapshot was unchanged.
 - **Build guard** (`vite.config.ts`): the build fails unless `VITE_FLAGSMITH_ENVIRONMENT_KEY` is empty or exactly matches the client-key format. That rejects `ser.` server keys and keys pasted with spaces or quotes.
 
-## Test evidence (head `afc1338`, controller-run)
+## Test evidence (controller-run)
 
-- `npx vitest run`: 18 files, **247 tests** passed (146 at the interim report).
+- **At `afc1338`:** `npx vitest run`: 18 files, **247 tests** passed (146 at the interim report).
 - `npm run lint`: exit 0. The 5 accepted warnings are all `only-export-components`: shadcn's generated button and badge, plus the context and hook exports in FlagsmithRoot and approvedPlan.
 - `npm run build`: passes.
 - `npm run test:e2e` (Playwright, Flagsmith key forced empty): **3 passed**. They cover:
